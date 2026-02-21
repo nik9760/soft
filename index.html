@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>you make my days soft</title>
+  <!-- Fonts & styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Quicksand:wght@300..600&display=swap" rel="stylesheet">
+  <!-- fontawesome for music toggle icon (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(145deg, #fff9fc 0%, #fdeff2 100%);
+      color: #4a3b4c;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* soft dreamy sections */
+    section {
+      background: rgba(255, 245, 245, 0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 48px 48px 36px 36px;
+      margin: 2rem auto;
+      padding: 3rem 2rem;
+      box-shadow: 0 20px 40px -12px rgba(210, 150, 170, 0.25),
+                  inset 0 0 0 1px rgba(255, 220, 230, 0.7);
+      transition: transform 0.2s ease;
+    }
+
+    /* floating hearts canvas (background but clickable area) */
+    #heartCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;  /* allows clicks to pass through, but we capture clicks on document */
+      z-index: 1;
+    }
+
+    /* main content above canvas */
+    .content {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* music toggle */
+    #music-toggle {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #ffe2e9;
+      border: 1px solid #ffb6c1;
+      color: #9b6b7c;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px #f1d2da;
+      backdrop-filter: blur(4px);
+      z-index: 99;
+      transition: 0.2s;
+    }
+    #music-toggle:hover {
+      background: #ffd9e2;
+      transform: scale(1.07);
+      color: #a1425c;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      background: rgba(255, 240, 245, 0.5);
+      border-radius: 60px;
+      margin-bottom: 2rem;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      color: #80475e;
+      text-shadow: 0 2px 10px #ffc1cc;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.7rem;
+      font-family: 'Dancing Script', cursive;
+      color: #ac6c7e;
+    }
+    .hero small {
+      font-size: 1.3rem;
+      font-family: 'Quicksand', sans-serif;
+      color: #b3868f;
+      margin-top: 2rem;
+      opacity: 0.8;
+    }
+
+    /* typing animation container */
+    #typing-container {
+      font-size: 1.5rem;
+      background: rgba(255, 215, 225, 0.4);
+      border-radius: 40px;
+      padding: 1.2rem 2rem;
+      margin: 2.5rem 0;
+      text-align: center;
+      font-weight: 400;
+      border: 1px dashed #feb2c0;
+      color: #633e49;
+    }
+    #typed-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      background: rgba(255, 255, 255, 0.3);
+      padding: 0.2rem 1rem;
+      border-radius: 99px;
+    }
+    .cursor {
+      display: inline-block;
+      width: 4px;
+      margin-left: 6px;
+      background: #ad5a72;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0; } }
+
+    /* little things list */
+    .little-list {
+      list-style: none;
+      margin-top: 1.8rem;
+    }
+    .little-list li {
+      font-size: 1.4rem;
+      margin: 0.8rem 0;
+      padding: 0.3rem 0.3rem 0.3rem 1rem;
+      background: rgba(255, 230, 240, 0.7);
+      border-radius: 50px;
+      display: inline-block;
+      width: auto;
+      box-shadow: 0 4px 10px #fad4dd;
+    }
+    .little-list li::before {
+      content: "⋆｡°✩";
+      margin-right: 12px;
+      color: #d67a92;
+      font-size: 1.4rem;
+    }
+
+    /* buttons and extra */
+    .btn {
+      background: #ffd2da;
+      border: none;
+      border-radius: 60px;
+      padding: 1rem 2.5rem;
+      font-size: 1.5rem;
+      font-family: 'Dancing Script', cursive;
+      color: #6c3f4f;
+      box-shadow: 0 6px 0 #e7b7c2, 0 10px 22px #fecfda;
+      cursor: pointer;
+      transition: 0.15s;
+      margin: 1rem 0;
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 #e2b0bc, 0 16px 28px #fbb6c9;
+    }
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #e2b0bc;
+    }
+
+    .footer-text {
+      text-align: center;
+      font-size: 1.8rem;
+      font-family: 'Dancing Script', cursive;
+      color: #b75874;
+      margin: 2rem 0 1rem;
+    }
+
+    /* sparkles / glow overlay */
+    .glow-span {
+      display: inline-block;
+      animation: softGlow 3s infinite alternate;
+    }
+    @keyframes softGlow {
+      0% { text-shadow: 0 0 5px #ffb7c5, 0 0 10px #ffe2eb; }
+      100% { text-shadow: 0 0 15px #ffb0c0, 0 0 25px #ffd3dd; }
+    }
+
+    /* mobile */
+    @media (max-width: 550px) {
+      .container { padding: 1rem; }
+      .hero h1 { font-size: 2.3rem; }
+      .hero p { font-size: 1.3rem; }
+      section { padding: 2rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating hearts canvas (background decoration) -->
+  <canvas id="heartCanvas"></canvas>
+
+  <!-- music toggle button (soft instrumental) -->
+  <div id="music-toggle" title="toggle music (sweet piano)">
+    <i class="fas fa-music"></i>
+  </div>
+  <audio id="bg-music" loop preload="auto">
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    <!-- fallback – my love will be your music -->
+  </audio>
+
+  <!-- main content -->
+  <div class="content">
+    <div class="container">
+
+      <!-- hero -->
+      <section class="hero" id="home">
+        <h1 class="glow-span">Somehow… you became my favorite part of every day.</h1>
+        <p>And I didn’t even realize when it happened ❤️</p>
+        <small style="margin-top:2rem;">— scroll down, it’s all for you —</small>
+      </section>
+
+      <!-- us section (UPDATED TEXT) -->
+      <section>
+        <h2 style="font-size:2.5rem; margin-bottom:1rem;">☁️ us, every day ☁️</h2>
+        <p style="font-size:1.4rem;">It’s funny how just talking to you makes everything feel lighter. Our video calls — even when we’re both tired — the random laughter, the comfortable silences… they’re the moments I replay in my head.</p>
+        <p style="font-size:1.4rem; margin-top:1rem;">The way you playfully tease me about my silly acts… it turns even the smallest moments into something special.</p>
+      </section>
+
+      <!-- typing animation section (what I feel) -->
+      <section style="background:rgba(252, 225, 235, 0.7);">
+        <div id="typing-container">
+          <span id="typed-text"></span><span class="cursor"></span>
+        </div>
+        <p style="text-align:center; font-size:1.3rem; margin-top:1rem;">and every day, it just grows a little more.</p>
+      </section>
+
+      <!-- little things I love -->
+      <section>
+        <h2 style="font-size:2.5rem; text-align:center;">little things i love ✨</h2>
+        <ul class="little-list">
+          <li>the way you smile — like sunshine through curtains</li>
+          <li>our random talks that stretch till midnight</li>
+          <li>how time flies when i’m with you</li>
+          <li>the comfort i feel with you, like a warm hug</li>
+          <li>the way our conversation never feel enough ,no matter how long we talk</li>
+        </ul>
+        <p style="margin-top:2rem; font-style:italic;">…and a million more that i keep in my heart</p>
+      </section>
+
+      <!-- ending section -->
+      <section style="text-align:center;">
+        <p class="footer-text">I don’t know where this is going… but I’m really glad it’s with you.</p>
+        <button class="btn" id="stayButton">Stay like this, okay? ❤️</button>
+        <div style="margin: 1.5rem 0 0.5rem; font-size:1.5rem;">💌</div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- FLOATING HEARTS on click ----------
+      const canvas = document.getElementById('heartCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+      let hearts = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      // heart shape drawing (tiny)
+      function drawHeart(x, y, size, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.beginPath();
+        ctx.moveTo(0, size/4);
+        ctx.bezierCurveTo(-size/2, -size/3, -size, size/3, 0, size);
+        ctx.bezierCurveTo(size, size/3, size/2, -size/3, 0, size/4);
+        ctx.fillStyle = `rgba(255, 170, 200, ${opacity})`; // soft blush
+        ctx.shadowColor = '#ffb7c5';
+        ctx.shadowBlur = 15;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // animation loop
+      function animateHearts() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = hearts.length - 1; i >= 0; i--) {
+          let h = hearts[i];
+          drawHeart(h.x, h.y, h.size, h.opacity);
+          // update: float upward, shrink a bit, fade
+          h.y -= h.speed;
+          h.opacity *= 0.998; // very slow fade
+          h.size *= 0.999;
+          if (h.y + 20 < 0 || h.opacity < 0.02 || h.size < 2) {
+            hearts.splice(i, 1);
+          }
+        }
+        requestAnimationFrame(animateHearts);
+      }
+      animateHearts();
+
+      // on click anywhere, spawn hearts
+      document.addEventListener('click', function(e) {
+        for (let i = 0; i < 5; i++) { // a little burst
+          hearts.push({
+            x: e.clientX + (Math.random() - 0.5) * 70,
+            y: e.clientY + (Math.random() - 0.5) * 70,
+            size: 12 + Math.random() * 18,
+            opacity: 0.7 + Math.random() * 0.2,
+            speed: 0.3 + Math.random() * 0.7
+          });
+        }
+      });
+
+      // also spawn occasional sparkle (floating hearts) on mousemove? maybe gentle
+      window.addEventListener('mousemove', function(e) {
+        if (Math.random() < 0.05) { // occasionally
+          hearts.push({
+            x: e.clientX + (Math.random() - 0.5) * 30,
+            y: e.clientY + (Math.random() - 0.5) * 30,
+            size: 6 + Math.random() * 12,
+            opacity: 0.4,
+            speed: 0.2 + Math.random() * 0.4
+          });
+        }
+      });
+
+      // ---------- TYPING ANIMATION (what I feel) ----------
+      const sentences = [
+        "I don’t have big dramatic words…",
+        "but I know I like you. A lot.",
+        "every day, it just grows a little more.",
+        "you feel like coming home."
+      ];
+      let idx = 0;
+      let charIdx = 0;
+      const typedEl = document.getElementById('typed-text');
+      function typeNext() {
+        if (charIdx < sentences[idx].length) {
+          typedEl.textContent += sentences[idx].charAt(charIdx);
+          charIdx++;
+          setTimeout(typeNext, 80);
+        } else {
+          setTimeout(erase, 2000);
+        }
+      }
+      function erase() {
+        if (typedEl.textContent.length > 0) {
+          typedEl.textContent = typedEl.textContent.slice(0, -1);
+          setTimeout(erase, 50);
+        } else {
+          idx = (idx + 1) % sentences.length;
+          charIdx = 0;
+          setTimeout(typeNext, 300);
+        }
+      }
+      setTimeout(typeNext, 800);
+
+      // ---------- MUSIC TOGGLE (soft instrumental) ----------
+      const music = document.getElementById('bg-music');
+      const toggleBtn = document.getElementById('music-toggle');
+      let musicPlaying = false;
+
+      // attempt autoplay (most browsers block) – we'll handle with first click anywhere? but also toggle
+      function initMusic() {
+        music.volume = 0.3; // soft
+        // user has to interact – so we don't force autoplay.
+        // but we can try to play after any click? no, better to use toggle.
+      }
+      initMusic();
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (musicPlaying) {
+          music.pause();
+          toggleBtn.style.background = "#ffe2e9";
+          toggleBtn.style.color = "#9b6b7c";
+        } else {
+          music.play().catch(e => {
+            alert("click again — music needs a user gesture :)");
+          });
+          toggleBtn.style.background = "#ffc1d0";
+          toggleBtn.style.color = "#6d3b4c";
+        }
+        musicPlaying = !musicPlaying;
+      });
+
+      // try to preload / start with first user interaction if possible (click on body)
+      document.body.addEventListener('click', function once() {
+        if (!musicPlaying && music.paused) {
+          music.play().catch(() => {}); // if fails, fine.
+          musicPlaying = true;
+          toggleBtn.style.background = "#ffc1d0";
+          toggleBtn.style.color = "#6d3b4c";
+        }
+      }, { once: true }); // only first click tries to start
+
+      // ---------- SMOOTH SCROLL & button effect ----------
+      document.getElementById('stayButton').addEventListener('click', function() {
+        alert("❤️ you just made my heart smile. ❤️");
+        // also burst a bunch of hearts
+        for (let i=0;i<15;i++) {
+          hearts.push({
+            x: window.innerWidth/2 + (Math.random()-0.5)*300,
+            y: window.innerHeight-100 + (Math.random()-0.5)*200,
+            size: 18+Math.random()*26,
+            opacity: 0.8,
+            speed: 0.5+Math.random()
+          });
+        }
+      });
+
+      // extra: subtle glow on headings already present, but add more floating sparkles periodically?
+      function periodicSparkles() {
+        setInterval(() => {
+          for (let s=0; s<3; s++) {
+            hearts.push({
+              x: Math.random() * width,
+              y: height - 20 + Math.random() * 60,
+              size: 7 + Math.random() * 12,
+              opacity: 0.3,
+              speed: 0.15 + Math.random() * 0.3
+            });
+          }
+        }, 1800);
+      }
+      periodicSparkles();
+
+      // tiny extra: adjust for resizing
+      window.addEventListener('resize', () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+      });
+    })();
+  </script>
+
+  <!-- include a fallback for older browsers -->
+  <noscript>please enable javascript for hearts and music</noscript>
+  <!-- 
+    romantic instrumental credit: bensound.com (royalty free) 
+    everything else is pure love 
+  -->
+</body>
+</html>
